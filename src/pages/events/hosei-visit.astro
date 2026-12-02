@@ -10,6 +10,8 @@ const photos = [
   { src: '/images/events/hosei-visit/hosei-18.jpg', caption: 'プリント工程の説明', width: 1200, height: 900 },
   { src: '/images/events/hosei-visit/hosei-20.jpg', caption: 'シルクスクリーン見学', width: 1200, height: 900 },
   { src: '/images/events/hosei-visit/hosei-22.jpg', caption: '質疑応答', width: 1200, height: 900 },
+  // 段ボールのお客様の社名と、車のナンバーはぼかしている
+  { src: '/images/events/hosei-visit/hosei-25.jpg', caption: '記念撮影', width: 1200, height: 900, wide: true },
 ]
 import { url } from '../../utils/paths'
 ---
@@ -61,7 +63,7 @@ import { url } from '../../utils/paths'
       <div class="grid grid-cols-2 gap-3 md:gap-4">
         {photos.map((photo, i) => (
           <figure
-            class="js-fade-in overflow-hidden rounded-lg"
+            class={`js-fade-in overflow-hidden rounded-lg ${photo.wide ? 'col-span-2' : ''}`}
             style={`transition-delay: ${i * 60}ms`}
           >
             <picture>

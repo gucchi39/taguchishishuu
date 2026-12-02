@@ -123,5 +123,10 @@
     "jpegHash": "636c1bd867b1b84c392e18ce6ca925a34bcfeb81f5f99139e63d871f6b345f51",
     "webpHash": "f2fb4e64a3a6165597e90ac1ef4624ed6ef5a1fca3163f9c76c9da0becb58c99",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
+  },
+  "events/hosei-visit/hosei-25.jpg": {
+    "jpegHash": "57ffe5b93375c96677023ccbcb088c55b20ae614c953debfb9c97ec552784b9e",
+    "webpHash": "8330d32bd827f9e2cbe2e862633764fe6b01066bfbeb86d088e2fe82eca3c4c2",
+    "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   }
 }
