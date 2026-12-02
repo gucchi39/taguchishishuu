@@ -45,15 +45,15 @@ const highlights = [
 const [featured, ...otherHighlights] = highlights
 
 const equipment = [
-  { category: '刺繍機', name: '多頭機', count: '3台', use: '量産対応' },
-  { category: '刺繍機', name: '単頭機', count: '8台', use: '多品種小ロット対応' },
-  { category: 'プリント', name: 'DTFプリンター', count: '1台', use: 'フルカラー・小ロットにも対応' },
-  { category: 'プリント', name: 'シルクスクリーン（自動機・手動機）', count: '2台', use: '量産対応' },
-  { category: 'プリント', name: 'UVプリンター', count: '1台', use: 'アクリルスタンド・名札' },
-  { category: '縫製', name: '本縫いミシン', count: '2台', use: '' },
-  { category: '縫製', name: '特殊ミシン', count: '1台', use: '' },
-  { category: '仕上げ', name: '熱プレス機', count: '7台', use: '転写・仕上げ' },
-  { category: '仕上げ', name: 'レーザー加工機', count: '2台', use: 'ワッペンのヒートカット・名札の加工' },
+  { category: '刺繍機', name: '多頭機', count: '3台' },
+  { category: '刺繍機', name: '単頭機', count: '8台' },
+  { category: 'プリント', name: 'DTFプリンター', count: '1台' },
+  { category: 'プリント', name: 'シルクスクリーン（自動機・手動機）', count: '2台' },
+  { category: 'プリント', name: 'UVプリンター', count: '1台' },
+  { category: '縫製', name: '本縫いミシン', count: '2台' },
+  { category: '縫製', name: '特殊ミシン', count: '1台' },
+  { category: '仕上げ', name: '熱プレス機', count: '7台' },
+  { category: '仕上げ', name: 'レーザー加工機', count: '2台' },
 ]
 
 const photos = [
@@ -185,7 +185,6 @@ import { url } from '../utils/paths'
               <th class="px-4 md:px-6 py-3 text-left font-medium">分類</th>
               <th class="px-4 md:px-6 py-3 text-left font-medium">設備名</th>
               <th class="px-4 md:px-6 py-3 text-center font-medium">台数</th>
-              <th class="px-4 md:px-6 py-3 text-left font-medium hidden md:table-cell">用途</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-warm-100">
@@ -196,7 +195,6 @@ import { url } from '../utils/paths'
                   {row.name}
                 </td>
                 <td class="px-4 md:px-6 py-3 text-center font-bold text-navy-800">{row.count}</td>
-                <td class="px-4 md:px-6 py-3 text-warm-600 hidden md:table-cell">{row.use}</td>
               </tr>
             ))}
           </tbody>
