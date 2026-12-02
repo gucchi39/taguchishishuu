@@ -74,23 +74,20 @@ jobs:
             echo "FTP_SERVER / FTP_USERNAME / FTP_PASSWORD のどれかが登録されていません。"
             exit 1
           fi
-          # パスワードをコマンドに書かないよう、netrc で渡す
-          umask 077
-          printf 'machine %s login %s password %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > ~/.netrc
           if [ "$MODE" = '本番に送る' ]; then
             DRY=''
           else
             DRY='--dry-run'
           fi
-          lftp -e "
+          # パスワードはコマンドに書かず、環境変数（LFTP_PASSWORD）で渡す
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+          lftp -u "$FTP_USERNAME" --env-password -e "
             set ftp:ssl-force true;
             set ftp:ssl-protect-data true;
             set ssl:verify-certificate true;
             set net:max-retries 2;
             set net:timeout 30;
-            open ftp://$FTP_SERVER;
             ls -a /;
             mirror --reverse --verbose --no-perms --parallel=2 $DRY dist/ /;
             bye
-          "
-          rm -f ~/.netrc
+          " "$FTP_SERVER"
