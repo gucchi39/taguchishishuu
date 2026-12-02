@@ -22,6 +22,8 @@ const {
 } = Astro.props
 
 const siteName = 'タグチ刺繍ネーム有限会社'
+// 確認用サイト（GitHub Pages）は検索に出さない。本番（www.ekinosoba.co.jp）と同じ内容が2か所にあると検索で不利になるため
+const isPreviewSite = Astro.site?.hostname.endsWith('github.io') ?? false
 // URL はすべて astro.config.mjs の site + base から組み立てる（直書きしない）
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href
 const homeUrl = new URL(url('/'), Astro.site).href
@@ -74,7 +76,7 @@ const localBusinessJson = JSON.stringify(localBusiness).replace(/</g, '\\u003c')
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || isPreviewSite) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
