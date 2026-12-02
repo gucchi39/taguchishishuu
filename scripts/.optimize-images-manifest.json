@@ -133,5 +133,10 @@
     "jpegHash": "6afb384422adad75b67f295b2c6fb3420b82414144601199ea643698088008ed",
     "webpHash": "423210ee4d9b9afeaf0743cbf694719d6af6f76930be7200e2ebac8c5fa3ead8",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
+  },
+  "facility/barudan-single-2.jpg": {
+    "jpegHash": "2a361960da4ad2f3e00448300a10a06cf7084ddc95f20d7a343cd28f16daa3db",
+    "webpHash": "89db5f518535e8d935d80fb49082c02c410bc911c8ee99048e6cf150e9fdfa7b",
+    "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   }
 }
