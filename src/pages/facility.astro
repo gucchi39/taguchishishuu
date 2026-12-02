@@ -13,6 +13,16 @@ const highlights = [
     points: ['同じデザインを一度に6枚', '量産・大口のご注文に対応', '多色の刺繍に対応'],
   },
   {
+    // シルクスクリーンの自動機。右側の版の棚（お客様名のテープ）は切り落とし、台の上の印刷の柄と版の文字は消してある
+    title: 'シルクスクリーン自動機',
+    image: '/images/facility/silkscreen-auto.jpg',
+    alt: 'シルクスクリーンの自動機',
+    width: 1500,
+    height: 880,
+    description: '版を使って、同じ柄を続けて刷るシルクスクリーンの自動機です。枚数の多いプリントのご注文に使っています。',
+    points: ['枚数の多いプリントに対応', '2,000枚のご注文の実績', '手動機とあわせて2台'],
+  },
+  {
     title: 'DTFプリンター',
     image: '/images/facility/dtf-printer-2.jpg',
     alt: 'ミマキ製DTFプリンター（TxF150-75）',
@@ -41,8 +51,9 @@ const highlights = [
   },
 ]
 
-// 先頭（刺繍機）は横長写真のため横長の大きなカードで、残りは3列で並べる
-const [featured, ...otherHighlights] = highlights
+// 先頭の2つ（量産に使う刺繍機とシルクスクリーン自動機）は横長の大きなカードで、残りは3列で並べる
+const featuredHighlights = highlights.slice(0, 2)
+const otherHighlights = highlights.slice(2)
 
 const equipment = [
   { category: '刺繍機', name: '多頭機', count: '3台' },
@@ -117,12 +128,13 @@ import { url } from '../utils/paths'
     <div class="mx-auto max-w-[1200px] px-4 md:px-8">
       <SectionHeading ja="主な設備" />
       <p class="text-center text-warm-600 text-sm -mt-8 mb-10">
-        多頭式刺繍機による量産から、フルカラープリント、アクリルスタンドや名札の印刷、レーザー加工まで。自社工場の主な設備をご紹介します
+        多頭式刺繍機とシルクスクリーン自動機による量産から、フルカラープリント、アクリルスタンドや名札の印刷、レーザー加工まで。自社工場の主な設備をご紹介します
       </p>
 
-      <!-- 刺繍の設備（横長の大きなカード） -->
+      <!-- 量産に使う設備（横長の大きなカード。2つ目は写真を右に置く） -->
+      {featuredHighlights.map((featured, i) => (
       <div class="js-fade-in grid grid-cols-1 lg:grid-cols-2 bg-white rounded-lg border border-warm-200 overflow-hidden mb-6 lg:mb-8">
-        <picture class="block">
+        <picture class={`block ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
           <source type="image/webp" srcset={url(featured.image.replace(/\.jpg$/, '.webp'))} />
           <img src={url(featured.image)} alt={featured.alt} width={featured.width} height={featured.height} class="w-full h-full aspect-[4/3] lg:aspect-auto lg:min-h-[320px] object-cover" loading="lazy" decoding="async" />
         </picture>
@@ -143,6 +155,7 @@ import { url } from '../utils/paths'
           </ul>
         </div>
       </div>
+      ))}
 
       <!-- プリント・レーザーの設備（3列。カードの高さを揃え、points を下端に寄せる） -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">

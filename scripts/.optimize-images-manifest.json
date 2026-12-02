@@ -138,5 +138,10 @@
     "jpegHash": "3a25bd4d40e34b80f712d7e941e03813ba753163668e7a99b8e052e820702ae2",
     "webpHash": "5f25380d0df9453a557619925a9aeb25ad12b0db4275488fcab9311c64c0542e",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
+  },
+  "facility/silkscreen-auto.jpg": {
+    "jpegHash": "ab65dd3d758648baf91fbdd4bd7a5dced5dd60f6e3560679c9acba2a7942970f",
+    "webpHash": "9926959172491c37b26c3670d93f8f612f7d02cdf289991788079c4dc5b6922f",
+    "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   }
 }
