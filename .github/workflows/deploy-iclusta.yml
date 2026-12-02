@@ -1,0 +1,93 @@
+# 本番（iCLUSTA+ の www.ekinosoba.co.jp）へ送り込む。
+#
+# - 自動では動かない。GitHub の「Actions」→「本番（iCLUSTA+）へ送る」→「Run workflow」を押したときだけ動く。
+#   （main に取り込んだだけでは本番は変わらない。確認用の GitHub Pages だけが変わる）
+# - 「確認だけ」を選ぶと、サーバーにつないで、送るファイルの一覧を出すだけ（何も送らない）。
+# - サーバーにあるファイルは消さない（.htaccess・.well-known・_cgidata・Home・.ftpaccess・旧サイトのファイルを守るため）。
+#   同じ名前のファイルだけ上書きする。
+# - 暗号化（FTPS）でつなぐ。パスワードを暗号化なしで送らないため。
+# - サーバー名・ユーザー名・パスワードは、リポジトリの Settings → Secrets and variables → Actions に登録する
+#   （FTP_SERVER / FTP_USERNAME / FTP_PASSWORD）。ファイルには書かない。
+name: 本番（iCLUSTA+）へ送る
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'どうしますか'
+        type: choice
+        default: '確認だけ（送らない）'
+        options:
+          - '確認だけ（送らない）'
+          - '本番に送る'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-iclusta
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 本番用にビルド
+        run: npx astro build --base / --site https://www.ekinosoba.co.jp
+
+      - name: サーバーの大事なファイルを上書きしないか確かめる
+        run: |
+          for name in .htaccess .well-known _cgidata Home .ftpaccess; do
+            if [ -e "dist/$name" ]; then
+              echo "dist/$name があります。サーバーの大事なファイルを上書きしてしまうので止めます。"
+              exit 1
+            fi
+          done
+          if grep -rl "/taguchishishuu/" dist --include=*.html >/dev/null; then
+            echo "確認用サイトの住所（/taguchishishuu/）が残っています。止めます。"
+            exit 1
+          fi
+
+      - name: lftp を入れる
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: サーバーへ送る（または確認だけ）
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "FTP_SERVER / FTP_USERNAME / FTP_PASSWORD のどれかが登録されていません。"
+            exit 1
+          fi
+          if [ "$MODE" = '本番に送る' ]; then
+            DRY=''
+          else
+            DRY='--dry-run'
+          fi
+          # パスワードはコマンドに書かず、環境変数（LFTP_PASSWORD）で渡す
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+          lftp -u "$FTP_USERNAME" --env-password -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            set net:max-retries 2;
+            set net:timeout 30;
+            ls -a /;
+            mirror --reverse --verbose --no-perms --parallel=2 $DRY dist/ /;
+            bye
+          " "$FTP_SERVER"
