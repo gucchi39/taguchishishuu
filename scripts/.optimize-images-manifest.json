@@ -130,8 +130,8 @@
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "facility/dtf-printer-2.jpg": {
-    "jpegHash": "8839a8f53ccf0b4662e8b53ce4973e7fbab3d400ddfee780339dac7af8ef7f3e",
-    "webpHash": "05ef3c3a475deb034eafb68ef9b113905004a1a83ae1a311d2ee4a591422b71c",
+    "jpegHash": "6afb384422adad75b67f295b2c6fb3420b82414144601199ea643698088008ed",
+    "webpHash": "423210ee4d9b9afeaf0743cbf694719d6af6f76930be7200e2ebac8c5fa3ead8",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   }
 }
