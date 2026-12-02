@@ -2,14 +2,17 @@
 import Layout from '../../layouts/Layout.astro'
 
 const photos = [
-  { src: '/images/events/hosei-visit/hosei-01.jpg', caption: 'ご来訪', width: 1200, height: 900 },
-  { src: '/images/events/hosei-visit/hosei-05.jpg', caption: '会社説明', width: 1200, height: 900 },
-  { src: '/images/events/hosei-visit/hosei-08.jpg', caption: '事務所にて', width: 1200, height: 900 },
+  { src: '/images/events/hosei-visit/hosei-01.jpg', caption: '工場見学', width: 1200, height: 900 },
+  { src: '/images/events/hosei-visit/hosei-05.jpg', caption: '工場見学', width: 1200, height: 900 },
+  { src: '/images/events/hosei-visit/hosei-08.jpg', caption: '工場見学', width: 1200, height: 900 },
   { src: '/images/events/hosei-visit/hosei-10.jpg', caption: '工場見学', width: 1200, height: 900 },
-  { src: '/images/events/hosei-visit/hosei-15.jpg', caption: '刺繍機の見学', width: 1200, height: 900 },
-  { src: '/images/events/hosei-visit/hosei-18.jpg', caption: 'プリント工程の説明', width: 1200, height: 900 },
-  { src: '/images/events/hosei-visit/hosei-20.jpg', caption: 'シルクスクリーン見学', width: 1200, height: 900 },
-  { src: '/images/events/hosei-visit/hosei-22.jpg', caption: '質疑応答', width: 1200, height: 900 },
+  { src: '/images/events/hosei-visit/hosei-15.jpg', caption: '工場見学', width: 1200, height: 900 },
+  { src: '/images/events/hosei-visit/hosei-18.jpg', caption: '工場見学', width: 1200, height: 900 },
+  { src: '/images/events/hosei-visit/hosei-20.jpg', caption: '工場見学', width: 1200, height: 900 },
+  { src: '/images/events/hosei-visit/hosei-22.jpg', caption: '工場見学', width: 1200, height: 900 },
+  // 写真の説明は、合わない言葉が多かったため「工場見学」にまとめた（運営者の指示）。
+  // お客様の社名（段ボール・ラベル・Tシャツの柄など）と車のナンバーは、写真ごとにぼかしている
+  { src: '/images/events/hosei-visit/hosei-25.jpg', caption: '集合写真', width: 1200, height: 900, wide: true },
 ]
 import { url } from '../../utils/paths'
 ---
@@ -61,7 +64,7 @@ import { url } from '../../utils/paths'
       <div class="grid grid-cols-2 gap-3 md:gap-4">
         {photos.map((photo, i) => (
           <figure
-            class="js-fade-in overflow-hidden rounded-lg"
+            class={`js-fade-in overflow-hidden rounded-lg ${photo.wide ? 'col-span-2' : ''}`}
             style={`transition-delay: ${i * 60}ms`}
           >
             <picture>
