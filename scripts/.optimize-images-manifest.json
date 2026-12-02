@@ -1,37 +1,37 @@
 {
   "events/hosei-visit/hosei-01.jpg": {
-    "jpegHash": "f1ddb848ab249e22a1824032cc96897c203afddc12208a1146c923a6e6ece1f2",
-    "webpHash": "96e8b5abb957b6650f45708d7b1d47f218072c8b1844e0297f87e80c8a65558b",
+    "jpegHash": "96388badda2f6ce3c1ad61c4e0a46aec0a990f5a1c9ffae35750575ea67727c0",
+    "webpHash": "f418cd19fad9cf230c5d066ecc928edc691eecf6d9623dce5222098c7cafa009",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "events/hosei-visit/hosei-05.jpg": {
-    "jpegHash": "2c382f13c9ae19a7cb9d86a24875400bfc0a3eb91f01dcf06fd06af9c5541a08",
-    "webpHash": "a71c1aa1d84853cd8a1845240d89349c72e23d08fc638508967dc07d9208bbbb",
+    "jpegHash": "4c4994d5d32d965ec0a4e282f925ba674c16faa4be96a87b02180b57c6de785a",
+    "webpHash": "f0acdc148959901ae3427ea1cf2b01449dcbc07eb997defb500bc9b79301cd6d",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "events/hosei-visit/hosei-08.jpg": {
-    "jpegHash": "e6421eea09ab9785b714b38c9a8775d80d6cb7ee8399066b0c49b2bde9ebbea6",
-    "webpHash": "da926ad2127d4e30e8cf15c4a2d9d293178148713655d1bde1dbef8de240f96c",
+    "jpegHash": "77d70ea10c04406434bd85ce6c011dbce1f57d643734d1bbb6ab0b8fa94f685d",
+    "webpHash": "6705861dcccb5eea19179614b2adc995e9c7d897e2aeb2b93dfe84c50a3da04d",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "events/hosei-visit/hosei-10.jpg": {
-    "jpegHash": "b48b188c581516cccc4c543e50cf774d3a8aad0e2f48ba52e994deb0527a049d",
-    "webpHash": "3d5146b60c69e922f49dca905618f440f49fdc30304f8fe2f82a9d177b43658f",
+    "jpegHash": "83ea915d054502e673a04318c16e1f909e36045c833fdfa43df0fa2cdf712c73",
+    "webpHash": "ca5b09220b60780d042c744f5d465871b2987de7acc7e8c67aa153ca271005f0",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "events/hosei-visit/hosei-15.jpg": {
-    "jpegHash": "fd5afe1be1e503685a13a63a63486f7bec7aa75f1efa31d3ef4d8095567c2a13",
-    "webpHash": "f2de1989fe680f22eaf3408a5da749ea060ccac4095783884d4f305c7483a7a6",
+    "jpegHash": "cc5455c31f3a4074c20f76648faabd0882c113c816788446883f8c54bfdab25e",
+    "webpHash": "e1d4f5abd0cb3436215adfdec48ded3b80b60a9dd39d684c5b7c691140128097",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "events/hosei-visit/hosei-18.jpg": {
-    "jpegHash": "a90a29de76b14233cc32d3fe715ccb962155fd5507ea485c1456156a1557df8e",
-    "webpHash": "3ae809476b6175e90730d7742e91b6906b1d852c0a6e9301a9354a41569a80b6",
+    "jpegHash": "99a729676498f51e92fa982ec28bfe5a357ffa39f044dcb3ea7ac71836d3bae7",
+    "webpHash": "b52b106fea065dd7eac2b36c940e2deb392f363ffe1d332666b8262ccf10986b",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "events/hosei-visit/hosei-20.jpg": {
-    "jpegHash": "49dabd636c4d30a21510ef19e6bb32834823771d332c0673f47ed15a4519877f",
-    "webpHash": "6cfbc7d75db0f716e6d99636db89f936e731104e1c2129f22a95310361fce6cf",
+    "jpegHash": "bfe2ed7f06c2068e80973713eb29c972e1fb7d02a477a3b1017684012adc8a22",
+    "webpHash": "22ef6b2cffff6591615b2b6dcdb7bcac8aea51b60fa0a429a5fa08dd5bab907a",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   },
   "events/hosei-visit/hosei-22.jpg": {
