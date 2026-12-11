@@ -92,6 +92,7 @@
 - 休業日は src/data/calendar.ts、お客様の声・取引先・働く人の声は src/data/trust.ts を編集するだけで反映される
 - 営業カレンダーは、休業日を登録した最後の月（src/data/calendar.ts の confirmedUntil、今は '2027-03'）までしか表示しない。来年度の休業日を追記したら confirmedUntil も書き換える
 - 写真を追加したら `npm run optimize-images` を実行する
+- 本番サーバーの .htaccess（https への転送と、旧サイトのページからの転送）の控えは deploy/iclusta-htaccess.txt。送る仕組みは .htaccess を送らないので、サーバーの .htaccess は WinSCP で手で書き換え、控えも同じ中身に直す
 - プライバシーポリシーは src/pages/privacy.astro（フッターと2つのフォームからリンク）。文面は社長・運営者の確認前
 - robots.txt は `/taguchishishuu/robots.txt` に出力されるが、GitHub Pages のプロジェクトサイトではクローラーに読まれない（オリジン直下でないため）。sitemap は Search Console に直接登録する。独自ドメインへ移行すればそのまま有効になる
 - 営業カレンダーは、会社案内（/about#calendar）と単独ページ（/calendar、Footer からリンク）の両方に表示している

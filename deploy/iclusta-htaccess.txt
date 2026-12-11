@@ -1,0 +1,15 @@
+RewriteEngine on
+RewriteCond %{ENV:HTTPS} !^on$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Old site pages -> new site pages (2026-12)
+RewriteRule ^(company|concept)\.html$ /about/ [R=301,L]
+RewriteRule ^access\.html$ /about/#access [R=301,L,NE]
+RewriteRule ^contact\.html$ /contact/ [R=301,L]
+RewriteRule ^recruit\.html$ /recruit/ [R=301,L]
+RewriteRule ^privacy\.html$ /privacy/ [R=301,L]
+RewriteRule ^news2\.html$ /faq/ [R=301,L]
+RewriteRule ^(service|itemlist)\.html$ /service/ [R=301,L]
+RewriteRule ^syotai\.html$ /guide/ [R=301,L]
+RewriteRule ^(news|blog|law)\.html$ / [R=301,L]
+RewriteRule ^posts/ / [R=301,L]
