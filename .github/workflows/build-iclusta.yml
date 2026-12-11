@@ -1,0 +1,57 @@
+# 本番（iCLUSTA+ の www.ekinosoba.co.jp）に置くファイルを作る。
+#
+# - 自動では動かない。GitHub の「Actions」→「本番用のファイルを作る（iCLUSTA+）」→「Run workflow」を押したときだけ動く。
+#   （main に取り込んだだけでは本番は変わらない。確認用の GitHub Pages だけが変わる）
+# - サーバーには送らない。できたファイルは、実行結果の画面の下の「Artifacts」から zip でダウンロードし、
+#   WinSCP で手でサーバーへ送る（FTP のパスワードを GitHub に預けないため。2026年12月に運営者が決めた）。
+# - 作るファイルに、サーバーの大事なファイル（.htaccess・.well-known・_cgidata・Home・.ftpaccess）と同じ名前のものが
+#   入っていないかを確かめる。入っていたら止める。
+name: 本番用のファイルを作る（iCLUSTA+）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: 本番用にビルド
+        run: npx astro build --base / --site https://www.ekinosoba.co.jp
+
+      - name: サーバーの大事なファイルを上書きしないか確かめる
+        run: |
+          for name in .htaccess .well-known _cgidata Home .ftpaccess; do
+            if [ -e "dist/$name" ]; then
+              echo "dist/$name があります。サーバーの大事なファイルを上書きしてしまうので止めます。"
+              exit 1
+            fi
+          done
+          if grep -rl "/taguchishishuu/" dist --include=*.html >/dev/null; then
+            echo "確認用サイトの住所（/taguchishishuu/）が残っています。止めます。"
+            exit 1
+          fi
+
+      - name: できたファイルの一覧
+        run: find dist -maxdepth 1 | sort
+
+      - name: zip にしてダウンロードできるようにする
+        uses: actions/upload-artifact@v4
+        with:
+          name: honban-site
+          path: dist/
+          retention-days: 30
