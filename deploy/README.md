@@ -45,4 +45,4 @@ FTP のパスワードは GitHub に預けません（naoki-t のメールのパ
   - 登録したら、サイトマップ https://www.ekinosoba.co.jp/sitemap-index.xml を送る
   - 順位が下がったままなら、まず Search Console で原因を調べる
 - [ ] 刺繍書体の見本のページ（旧サイトの syotai.html）にあたるページを、新しいサイトに作るか決める（今は刺繍加工ガイドへ転送している）
-- [ ] 落ち着いたら、サーバーに残っている旧サイトのファイル（*.html・navigation.js・style.css・img・posts・il20150731164526）を消すか決める（消しても転送は動く。バックアップは「旧サイト_バックアップ_20261211」にある。.htaccess・.well-known・_cgidata・Home・.ftpaccess は消さない）
+- [ ] 落ち着いたら、サーバーに残っている旧サイトのファイル（access.html・blog.html・company.html・concept.html・contact.html・itemlist.html・law.html・news.html・news2.html・privacy.html・recruit.html・service.html・syotai.html・navigation.js・style.css・img・posts・il20150731164526）を消すか決める（**index.html は新しいサイトのトップなので消さない**。消しても転送は動く。バックアップは「旧サイト_バックアップ_20261211」にある。.htaccess・.well-known・_cgidata・Home・.ftpaccess は消さない）
