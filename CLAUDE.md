@@ -3,7 +3,7 @@
 ## 技術スタック
 - Astro 6 + Tailwind CSS 4
 - 確認用の公開先は GitHub Pages（main への push で GitHub Actions が自動公開）。確認用サイトは検索に出さない設定（noindex）
-- 本番は iCLUSTA+（https://www.ekinosoba.co.jp）。本番へは、GitHub の Actions で「本番（iCLUSTA+）へ送る」（.github/workflows/deploy-iclusta.yml）を押したときだけ出る。main に取り込んで変わるのは確認用の GitHub Pages だけ
+- 本番は iCLUSTA+（https://www.ekinosoba.co.jp）。本番へは手で送る：GitHub の Actions で「本番用のファイルを作る（iCLUSTA+）」（.github/workflows/build-iclusta.yml）を押し、できた zip を運営者がダウンロードして、WinSCP でサーバーへ送る。FTP のパスワードは GitHub に預けない（運営者の判断。FTP のパスワードは naoki-t のメールと共通で、FTP だけ別にできないため）。main に取り込んで変わるのは確認用の GitHub Pages だけ
 - iCLUSTA+ の DNS・ゾーン・メールの設定には触らない（メールが止まるおそれ）。サーバーの `.htaccess`・`.well-known`・`_cgidata`・`Home`・`.ftpaccess` は消さない
 
 ## Git ワークフロー（必須）
@@ -82,7 +82,7 @@
 ## 作業完了時の報告（必須）
 - commit & push が終わったら、**毎回必ず**公開URLを提示する: https://gucchi39.github.io/taguchishishuu/
 - 公開URLに反映されるのは main ブランチのみ（GitHub Actions が main への push で自動デプロイ）。作業ブランチで push した場合は「main に取り込むと反映される」旨と PR の URL を併記する
-- 本番（https://www.ekinosoba.co.jp）は、main に取り込んでも変わらない。本番に出すには、Actions の「本番（iCLUSTA+）へ送る」を押す必要があることを、取り込みの報告で添える
+- 本番（https://www.ekinosoba.co.jp）は、main に取り込んでも変わらない。本番に出すには、Actions の「本番用のファイルを作る（iCLUSTA+）」を押して、できたファイルを WinSCP で送る必要があることを、取り込みの報告で添える
 - URL の書き方: URL は1行に単独で置き、直後に全角カッコや文字を続けない（リンク範囲の誤判定を防ぐ）。PR は「#番号」と書かず「PR 8」のように書き、リンクは URL の1か所だけにする
 
 ## 運用メモ
@@ -92,7 +92,7 @@
 - 休業日は src/data/calendar.ts、お客様の声・取引先・働く人の声は src/data/trust.ts を編集するだけで反映される
 - 営業カレンダーは、休業日を登録した最後の月（src/data/calendar.ts の confirmedUntil、今は '2027-03'）までしか表示しない。来年度の休業日を追記したら confirmedUntil も書き換える
 - 写真を追加したら `npm run optimize-images` を実行する
-- 本番サーバーの .htaccess（https への転送と、旧サイトのページからの転送）の控えは deploy/iclusta-htaccess.txt。送る仕組みは .htaccess を送らないので、サーバーの .htaccess は WinSCP で手で書き換え、控えも同じ中身に直す
+- 本番サーバーの .htaccess（https への転送と、旧サイトのページからの転送）の控えは deploy/iclusta-htaccess.txt。本番用のファイルに .htaccess は入らないので、サーバーの .htaccess は WinSCP で手で書き換え、控えも同じ中身に直す
 - プライバシーポリシーは src/pages/privacy.astro（フッターと2つのフォームからリンク）。文面は社長・運営者の確認前
 - robots.txt は `/taguchishishuu/robots.txt` に出力されるが、GitHub Pages のプロジェクトサイトではクローラーに読まれない（オリジン直下でないため）。sitemap は Search Console に直接登録する。独自ドメインへ移行すればそのまま有効になる
 - 営業カレンダーは、会社案内（/about#calendar）と単独ページ（/calendar、Footer からリンク）の両方に表示している
