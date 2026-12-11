@@ -33,3 +33,16 @@ FTP のパスワードは GitHub に預けません（naoki-t のメールのパ
 5. 左側のファイルを全部選んで、右側（サーバーの `/`）へドラッグする。上書きの確認には「すべてはい」
 6. 右側のファイルは消さない。旧サイトのファイルが残っていても、`.htaccess` の転送で新しいページへ移る
 7. ブラウザで https://www.ekinosoba.co.jp を開いて、表示を確かめる
+
+## 公開したあとにやること（チェックリスト）
+
+2026年12月11日に、本番を新しいサイトへ切り替えた。旧ページ（company.html など）からの転送も動いている。
+
+- [x] Google ビジネスプロフィールの「ウェブサイト」が、トップ（https://www.ekinosoba.co.jp）に飛ぶことを確かめた（2026年12月11日）
+- [ ] 2〜4週間、ときどき「筑西市 刺繍」「タグチ刺繍ネーム」などで検索して、順位と、検索結果に出る住所（旧ページか新しいページか）を見ておく
+- [ ] Google Search Console に登録する（必須ではない。登録すると、新しいページを早めに Google に知らせられ、検索での表示回数やエラーが見られる）
+  - 登録の方式は「URL プレフィックス」で、確認用のファイルを WinSCP でサーバーに置くやり方にする（DNS の設定にはさわらない）
+  - 登録したら、サイトマップ https://www.ekinosoba.co.jp/sitemap-index.xml を送る
+  - 順位が下がったままなら、まず Search Console で原因を調べる
+- [ ] 刺繍書体の見本のページ（旧サイトの syotai.html）にあたるページを、新しいサイトに作るか決める（今は刺繍加工ガイドへ転送している）
+- [ ] 落ち着いたら、サーバーに残っている旧サイトのファイル（access.html・blog.html・company.html・concept.html・contact.html・itemlist.html・law.html・news.html・news2.html・privacy.html・recruit.html・service.html・syotai.html・navigation.js・style.css・img・posts・il20150731164526）を消すか決める（**index.html は新しいサイトのトップなので消さない**。消しても転送は動く。バックアップは「旧サイト_バックアップ_20261211」にある。.htaccess・.well-known・_cgidata・Home・.ftpaccess は消さない）
