@@ -23,6 +23,13 @@ const navGroups = [
     ],
   },
 ]
+
+// 訪問者数のカウンター（トップページだけに出す）
+// 前のサイトのトップにあった iCLUSTA+ のカウンター（/cgi-bin/Count.cgi、数は count.dat に記録）を
+// そのまま呼ぶので、前のサイトの数の続きから数える。画像が読み込まれた回数を数える仕組み。
+// 確認用サイト（GitHub Pages）にはこの仕組みがないので、代わりに説明を出す
+const isTopPage = Astro.url.pathname.replace(/\/$/, '') === url('/').replace(/\/$/, '')
+const isPreviewSite = Astro.site?.hostname.endsWith('github.io') ?? false
 ---
 
 <footer class="bg-navy-950 text-navy-200">
@@ -74,7 +81,18 @@ const navGroups = [
       <p class="text-xs text-navy-500">
         &copy; {new Date().getFullYear()} タグチ刺繍ネーム有限会社 All Rights Reserved.
       </p>
-      <a href={url('/privacy')} class="text-xs text-navy-400 hover:text-white transition-colors">プライバシーポリシー</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        {isTopPage && (
+          <p class="flex items-center gap-2 text-xs text-navy-400 whitespace-nowrap">
+            訪問者数
+            {isPreviewSite
+              ? <span class="px-2 py-0.5 border border-dashed border-navy-600 rounded">本番ではここに数字が出ます</span>
+              /* 遅延読み込みにすると、下までスクロールした人しか数えないので loading="eager" にする */
+              : <img src="/cgi-bin/Count.cgi?df=count.dat&dd=B" alt="" loading="eager" decoding="async" class="inline-block" />}
+          </p>
+        )}
+        <a href={url('/privacy')} class="text-xs text-navy-400 hover:text-white transition-colors whitespace-nowrap">プライバシーポリシー</a>
+      </div>
     </div>
   </div>
 </footer>
