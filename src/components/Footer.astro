@@ -23,6 +23,12 @@ const navGroups = [
     ],
   },
 ]
+
+// 訪問者数のカウンター（トップページだけに出す）
+// 本番（iCLUSTA+）に置いた public/counter.php に数を聞いて表示する。数はサーバーの visitor-count.txt に記録される
+// 確認用サイト（GitHub Pages）では PHP が動かないので、代わりに説明を出す
+const isTopPage = Astro.url.pathname.replace(/\/$/, '') === url('/').replace(/\/$/, '')
+const isPreviewSite = Astro.site?.hostname.endsWith('github.io') ?? false
 ---
 
 <footer class="bg-navy-950 text-navy-200">
@@ -74,7 +80,56 @@ const navGroups = [
       <p class="text-xs text-navy-500">
         &copy; {new Date().getFullYear()} タグチ刺繍ネーム有限会社 All Rights Reserved.
       </p>
-      <a href={url('/privacy')} class="text-xs text-navy-400 hover:text-white transition-colors">プライバシーポリシー</a>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        {isTopPage && (isPreviewSite
+          ? <p class="flex items-center gap-2 text-xs text-navy-400 whitespace-nowrap">
+              訪問者数
+              <span class="px-2 py-0.5 border border-dashed border-navy-600 rounded">本番ではここに数字が出ます</span>
+            </p>
+          /* 数が取れるまでは隠しておく。PHP が動かないなどで取れなければ、出さないまま */
+          : <p id="visitor-counter" data-endpoint={url('/counter.php')} class="hidden items-center gap-2 text-xs text-navy-400 whitespace-nowrap">
+              訪問者数 <span id="visitor-count" class="tabular-nums"></span>
+            </p>
+        )}
+        <a href={url('/privacy')} class="text-xs text-navy-400 hover:text-white transition-colors whitespace-nowrap">プライバシーポリシー</a>
+      </div>
     </div>
   </div>
 </footer>
+
+<script>
+  // 訪問者数：同じ人がトップを開き直したり、ページを行き来したりしても、ブラウザを閉じるまでは1回だけ数える
+  const counterBox = document.getElementById('visitor-counter')
+  const countText = document.getElementById('visitor-count')
+  if (counterBox && countText && counterBox.dataset.endpoint) {
+    const KEY = 'taguchi-visit-counted'
+    let firstVisit = true
+    try {
+      firstVisit = !sessionStorage.getItem(KEY)
+    } catch {
+      // ブラウザの設定で使えないときは、毎回数える
+    }
+    fetch(counterBox.dataset.endpoint, {
+      method: firstVisit ? 'POST' : 'GET',
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((data: { count?: unknown }) => {
+        if (typeof data.count !== 'number') throw new Error('no count')
+        countText.textContent = data.count.toLocaleString('ja-JP')
+        counterBox.classList.remove('hidden')
+        counterBox.classList.add('flex')
+        if (firstVisit) {
+          try {
+            sessionStorage.setItem(KEY, '1')
+          } catch {
+            // 記録できなくても表示はそのまま
+          }
+        }
+      })
+      .catch(() => {
+        // 数が取れないときは、カウンターを出さないまま（ページはそのまま使える）
+      })
+  }
+</script>
