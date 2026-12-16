@@ -100,3 +100,4 @@
 - プライバシーポリシーは src/pages/privacy.astro（フッターと2つのフォームからリンク）。文面は運営者が了承済み（2026年12月）
 - robots.txt は `/taguchishishuu/robots.txt` に出力されるが、GitHub Pages のプロジェクトサイトではクローラーに読まれない（オリジン直下でないため）。sitemap は Search Console に直接登録する。独自ドメインへ移行すればそのまま有効になる
 - 営業カレンダーは、会社案内（/about#calendar）と単独ページ（/calendar、Footer からリンク）の両方に表示している
+- トップページの下の帯に訪問者数を出している。public/counter.php（本番の PHP で動く）が、サーバーの visitor-count.txt に数を記録する。前のサイトの数（約7,000。運営者の記憶）から始めた。本番用の zip に visitor-count.txt は入らないので、送り直しても数は消えない。サーバーの visitor-count.txt は消さない。同じブラウザでは、閉じるまで1回だけ数える。確認用サイトでは PHP が動かないので「本番ではここに数字が出ます」と出す
