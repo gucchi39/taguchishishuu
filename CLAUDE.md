@@ -5,7 +5,7 @@
 - 確認用の公開先は GitHub Pages（main への push で GitHub Actions が自動公開）。確認用サイトは検索に出さない設定（noindex）
 - 本番は iCLUSTA+（https://www.ekinosoba.co.jp）。本番へは手で送る：GitHub の Actions で「本番用のファイルを作る（iCLUSTA+）」（.github/workflows/build-iclusta.yml）を押し、できた zip を運営者がダウンロードして、WinSCP でサーバーへ送る。FTP のパスワードは GitHub に預けない（運営者の判断。FTP のパスワードは naoki-t のメールと共通で、FTP だけ別にできないため）。main に取り込んで変わるのは確認用の GitHub Pages だけ
 - 本番は 2026年12月11日に新しいサイトへ切り替え済み。旧サイトのファイルはサーバーに残し、.htaccess で新しいページへ転送している
-- iCLUSTA+ の DNS・ゾーン・メールの設定には触らない（メールが止まるおそれ）。サーバーの `.htaccess`・`.well-known`・`_cgidata`・`Home`・`.ftpaccess` は消さない
+- iCLUSTA+ の DNS・ゾーン・メールの設定には触らない（メールが止まるおそれ）。サーバーの `.htaccess`・`.well-known`・`_cgidata`・`Home`・`.ftpaccess`・`counter.php`・`visitor-count.txt` は消さない
 
 ## Git ワークフロー（必須）
 - 作業開始時は必ず `git pull origin main` で最新を取得
