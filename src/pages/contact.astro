@@ -47,10 +47,24 @@ const endpoint = formspreeId ? `https://formspree.io/f/${formspreeId}` : ''
           </div>
 
           <form id="contact-form" class="space-y-6" data-endpoint={endpoint} data-email={contactEmail}>
+            <fieldset>
+              <legend class="block text-sm font-medium text-navy-800 mb-1.5">お客様の区分 <span class="text-gold-600 text-xs">*必須</span></legend>
+              <div class="grid grid-cols-2 gap-3 md:max-w-md">
+                <label class="flex items-center justify-center gap-2 px-4 py-3 border border-warm-300 rounded-lg cursor-pointer text-base text-navy-800 bg-white transition-colors hover:border-navy-400 has-[:checked]:border-navy-800 has-[:checked]:bg-navy-50 has-[:checked]:font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500">
+                  <input type="radio" name="customerType" value="法人・団体" required class="accent-navy-800 w-4 h-4" />
+                  法人・団体
+                </label>
+                <label class="flex items-center justify-center gap-2 px-4 py-3 border border-warm-300 rounded-lg cursor-pointer text-base text-navy-800 bg-white transition-colors hover:border-navy-400 has-[:checked]:border-navy-800 has-[:checked]:bg-navy-50 has-[:checked]:font-bold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-500">
+                  <input type="radio" name="customerType" value="個人" required class="accent-navy-800 w-4 h-4" />
+                  個人
+                </label>
+              </div>
+            </fieldset>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label for="company" class="block text-sm font-medium text-navy-800 mb-1.5">会社名 <span class="text-warm-400 text-xs">（任意）</span></label>
-                <input type="text" id="company" name="company" class="w-full px-4 py-3 border border-warm-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-colors" placeholder="株式会社○○" />
+              <div id="company-field">
+                <label for="company" class="block text-sm font-medium text-navy-800 mb-1.5">会社名・団体名 <span id="company-badge" class="text-warm-400 text-xs">（法人・団体の方は必須）</span></label>
+                <input type="text" id="company" name="company" autocomplete="organization" class="w-full px-4 py-3 border border-warm-300 rounded-lg text-base focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-colors" placeholder="株式会社○○" />
               </div>
               <div>
                 <label for="name" class="block text-sm font-medium text-navy-800 mb-1.5">お名前 <span class="text-gold-600 text-xs">*必須</span></label>
@@ -137,6 +151,29 @@ const endpoint = formspreeId ? `https://formspree.io/f/${formspreeId}` : ''
   <script>
     const form = document.getElementById('contact-form') as HTMLFormElement
     const category = document.getElementById('category') as HTMLSelectElement
+    const companyField = document.getElementById('company-field')!
+    const companyInput = document.getElementById('company') as HTMLInputElement
+    const companyBadge = document.getElementById('company-badge')!
+    const typeRadios = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="customerType"]'))
+
+    // 「法人・団体」なら会社名を必須に、「個人」なら会社名の欄を隠す
+    function customerType() {
+      return typeRadios.find((r) => r.checked)?.value ?? ''
+    }
+    function syncCompany() {
+      const type = customerType()
+      const isCorp = type === '法人・団体'
+      const isPerson = type === '個人'
+      companyInput.required = isCorp
+      companyInput.disabled = isPerson
+      companyField.classList.toggle('hidden', isPerson)
+      companyBadge.textContent = isCorp ? '*必須' : '（法人・団体の方は必須）'
+      companyBadge.className = isCorp ? 'text-gold-600 text-xs' : 'text-warm-400 text-xs'
+    }
+    for (const r of typeRadios) r.addEventListener('change', syncCompany)
+    // 送信後に form.reset() したときも、欄の状態を戻す
+    form.addEventListener('reset', () => setTimeout(syncCompany))
+    syncCompany()
 
     // ?subject=recruit など、既存の選択肢の value と一致する場合のみ種別を初期選択する
     const preset = new URLSearchParams(window.location.search).get('subject')
@@ -157,7 +194,8 @@ const endpoint = formspreeId ? `https://formspree.io/f/${formspreeId}` : ''
       // メールアドレスだけは、Formspree が返信先として使う名前「email」のまま送る
       const data = new FormData()
       const fields: [string, string][] = [
-        ['会社名', String(raw.get('company') ?? '')],
+        ['区分', customerType()],
+        ['会社名・団体名', String(raw.get('company') ?? '')],
         ['お名前', String(raw.get('name') ?? '')],
         ['email', String(raw.get('email') ?? '')],
         ['電話番号', String(raw.get('tel') ?? '')],
@@ -166,7 +204,7 @@ const endpoint = formspreeId ? `https://formspree.io/f/${formspreeId}` : ''
       ]
       for (const [label, value] of fields) if (value.trim()) data.set(label, value)
       data.set('_gotcha', String(raw.get('_gotcha') ?? ''))
-      data.set('_subject', `【Webお問い合わせ】${categoryLabel || 'その他'}`)
+      data.set('_subject', `【Webお問い合わせ】${categoryLabel || 'その他'}（${customerType()}）`)
       const originalHtml = submitButton.innerHTML
       submitButton.disabled = true
       submitButton.textContent = '送信中…'
@@ -195,12 +233,14 @@ const endpoint = formspreeId ? `https://formspree.io/f/${formspreeId}` : ''
         if (form.reportValidity()) sendByFormspree()
         return
       }
+      if (!form.reportValidity()) return
       const data = new FormData(form)
       // 件名・本文には英字コードではなく選択肢の日本語ラベルを使う
       const categoryLabel = category.value ? category.options[category.selectedIndex].text : ''
-      const subject = `【Webお問い合わせ】${categoryLabel || 'その他'}`
+      const subject = `【Webお問い合わせ】${categoryLabel || 'その他'}（${customerType()}）`
       const body = [
-        `会社名: ${data.get('company') || '（未記入）'}`,
+        `区分: ${customerType()}`,
+        ...(customerType() === '個人' ? [] : [`会社名・団体名: ${data.get('company') || '（未記入）'}`]),
         `お名前: ${data.get('name')}`,
         `メール: ${data.get('email')}`,
         `電話: ${data.get('tel') || '（未記入）'}`,
