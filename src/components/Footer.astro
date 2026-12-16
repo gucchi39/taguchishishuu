@@ -82,13 +82,13 @@ const isPreviewSite = Astro.site?.hostname.endsWith('github.io') ?? false
       </p>
       <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
         {isTopPage && (isPreviewSite
-          ? <p class="flex items-center gap-2 text-xs text-navy-400 whitespace-nowrap">
+          ? <p class="inline-flex items-center gap-2 rounded-full border border-navy-700 bg-navy-900 px-3.5 py-1 text-xs text-navy-200 whitespace-nowrap">
               訪問者数
-              <span class="px-2 py-0.5 border border-dashed border-navy-600 rounded">本番ではここに数字が出ます</span>
+              <span class="text-sm font-medium text-white">本番ではここに数字が出ます</span>
             </p>
           /* 数が取れるまでは隠しておく。PHP が動かないなどで取れなければ、出さないまま */
-          : <p id="visitor-counter" data-endpoint={url('/counter.php')} class="hidden items-center gap-2 text-xs text-navy-400 whitespace-nowrap">
-              訪問者数 <span id="visitor-count" class="tabular-nums"></span>
+          : <p id="visitor-counter" data-endpoint={url('/counter.php')} class="hidden items-center gap-2 rounded-full border border-navy-700 bg-navy-900 px-3.5 py-1 text-xs text-navy-200 whitespace-nowrap">
+              訪問者数 <span id="visitor-count" class="text-sm font-medium text-white tabular-nums"></span>
             </p>
         )}
         <a href={url('/privacy')} class="text-xs text-navy-400 hover:text-white transition-colors whitespace-nowrap">プライバシーポリシー</a>
