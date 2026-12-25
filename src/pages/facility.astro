@@ -73,6 +73,8 @@ const photos = [
   { src: '/images/facility/happy-japan.jpg', caption: '単頭刺繍機（帽子用の枠を付けた状態）', width: 1109, height: 1477, fit: 'contain' },
   // 名前入れに使うバルダンの単頭刺繍機2台（左はクランプ枠付き）
   { src: '/images/facility/barudan-single-2.jpg', caption: '単頭刺繍機（名前入れ用）', width: 1200, height: 790 },
+  // シルクスクリーンの手動機。版の柄・棚のファイルや版のお客様名・服の値札は消してある
+  { src: '/images/facility/silkscreen-manual.jpg', caption: 'シルクスクリーン手動機', width: 1200, height: 900 },
   { src: '/images/facility/heat-press-cap.jpg', caption: 'キャップ用ヒートプレス', width: 1109, height: 1477 },
   { src: '/images/facility/heat-press-large.jpg', caption: '平台ヒートプレス', width: 1109, height: 1477 },
   { src: '/images/facility/laser-cutter-body.jpg', caption: 'レーザー加工機', width: 1109, height: 770 },
@@ -225,7 +227,7 @@ import { url } from '../utils/paths'
       <p class="text-center text-warm-600 text-sm -mt-8 mb-10 leading-relaxed">
         工場の設備の一部をご紹介します。
       </p>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
         {photos.map((photo, i) => (
           <figure class="js-fade-in bg-white rounded-lg border border-warm-200 overflow-hidden" style={`transition-delay: ${i * 60}ms`}>
             <picture>

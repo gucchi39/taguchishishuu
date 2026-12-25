@@ -143,5 +143,10 @@
     "jpegHash": "ab65dd3d758648baf91fbdd4bd7a5dced5dd60f6e3560679c9acba2a7942970f",
     "webpHash": "9926959172491c37b26c3670d93f8f612f7d02cdf289991788079c4dc5b6922f",
     "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
+  },
+  "facility/silkscreen-manual.jpg": {
+    "jpegHash": "cced589fd36be676eb1568bf17bc2156389e0efb87ef6ae882ed8ed096ec7cfd",
+    "webpHash": "7b6933460a7d3af54796380a12b4c6a1e2128046e76bece1dea8984645e623ff",
+    "settings": "{\"scriptVersion\":2,\"defaultMaxEdge\":1600,\"maxEdgeOverrides\":{\"facility/factory-work-02.jpg\":1920},\"jpegQuality\":80,\"webpQuality\":78}"
   }
 }
