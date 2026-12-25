@@ -13,14 +13,16 @@ const highlights = [
     points: ['同じデザインを一度に6枚', '量産・大口のご注文に対応', '多色の刺繍に対応'],
   },
   {
-    // シルクスクリーンの自動機。右側の版の棚（お客様名のテープ）は切り落とし、台の上の印刷の柄と版の文字は消してある
-    title: 'シルクスクリーン自動機',
-    image: '/images/facility/silkscreen-auto.jpg',
-    alt: 'シルクスクリーンの自動機',
-    width: 1500,
-    height: 880,
-    description: '版を使って、同じ柄を続けて刷るシルクスクリーンの自動機です。枚数の多いプリントのご注文に使っています。',
-    points: ['枚数の多いプリントに対応', '2,000枚のご注文の実績', '手動機とあわせて2台'],
+    title: 'シルクスクリーン印刷機',
+    // 写真は手動機・自動機の順（運営者の希望）
+    photos: [
+      // 版の柄・棚のファイルや版のお客様名・服の値札は消してある
+      { name: '手動機', image: '/images/facility/silkscreen-manual.jpg', alt: 'シルクスクリーンの手動機', width: 1200, height: 900 },
+      // 右側の版の棚（お客様名のテープ）は切り落とし、台の上の印刷の柄と版の文字は消してある
+      { name: '自動機', image: '/images/facility/silkscreen-auto.jpg', alt: 'シルクスクリーンの自動機', width: 1500, height: 880 },
+    ],
+    description: '版を使って、同じ柄を続けて刷る印刷機です。手動機と自動機があり、枚数の多いプリントのご注文に使っています。',
+    points: ['枚数の多いプリントに対応', '2,000枚のご注文の実績', '手動機・自動機の2台'],
   },
   {
     title: 'DTFプリンター',
@@ -51,8 +53,8 @@ const highlights = [
   },
 ]
 
-// 先頭の2つ（量産に使う刺繍機とシルクスクリーン自動機）は横長の大きなカードで、残りは3列で並べる
-const featuredHighlights = highlights.slice(0, 2)
+// 1つ目（刺繍機）は写真と説明を横に並べた大きなカード、2つ目（シルクスクリーン）は写真2枚の大きなカード、残りは3列で並べる
+const [embroidery, silkscreen] = highlights
 const otherHighlights = highlights.slice(2)
 
 const equipment = [
@@ -73,8 +75,6 @@ const photos = [
   { src: '/images/facility/happy-japan.jpg', caption: '単頭刺繍機（帽子用の枠を付けた状態）', width: 1109, height: 1477, fit: 'contain' },
   // 名前入れに使うバルダンの単頭刺繍機2台（左はクランプ枠付き）
   { src: '/images/facility/barudan-single-2.jpg', caption: '単頭刺繍機（名前入れ用）', width: 1200, height: 790 },
-  // シルクスクリーンの手動機。版の柄・棚のファイルや版のお客様名・服の値札は消してある
-  { src: '/images/facility/silkscreen-manual.jpg', caption: 'シルクスクリーン手動機', width: 1200, height: 900 },
   { src: '/images/facility/heat-press-cap.jpg', caption: 'キャップ用ヒートプレス', width: 1109, height: 1477 },
   { src: '/images/facility/heat-press-large.jpg', caption: '平台ヒートプレス', width: 1109, height: 1477 },
   { src: '/images/facility/laser-cutter-body.jpg', caption: 'レーザー加工機', width: 1109, height: 770 },
@@ -132,23 +132,22 @@ import { url } from '../utils/paths'
     <div class="mx-auto max-w-[1200px] px-4 md:px-8">
       <SectionHeading ja="主な設備" />
       <p class="text-center text-warm-600 text-sm -mt-8 mb-10">
-        多頭式刺繍機とシルクスクリーン自動機による量産から、フルカラープリント、アクリルスタンドや名札の印刷、レーザー加工まで。自社工場の主な設備をご紹介します
+        多頭式刺繍機とシルクスクリーン印刷機による量産から、フルカラープリント、アクリルスタンドや名札の印刷、レーザー加工まで。自社工場の主な設備をご紹介します
       </p>
 
-      <!-- 量産に使う設備（横長の大きなカード。2つ目は写真を右に置く） -->
-      {featuredHighlights.map((featured, i) => (
+      <!-- 量産に使う設備（刺繍機。写真と説明を横に並べる） -->
       <div class="js-fade-in grid grid-cols-1 lg:grid-cols-2 bg-white rounded-lg border border-warm-200 overflow-hidden mb-6 lg:mb-8">
-        <picture class={`block ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-          <source type="image/webp" srcset={url(featured.image.replace(/\.jpg$/, '.webp'))} />
-          <img src={url(featured.image)} alt={featured.alt} width={featured.width} height={featured.height} class="w-full h-full aspect-[4/3] lg:aspect-auto lg:min-h-[320px] object-cover" loading="lazy" decoding="async" />
+        <picture class="block">
+          <source type="image/webp" srcset={url(embroidery.image.replace(/\.jpg$/, '.webp'))} />
+          <img src={url(embroidery.image)} alt={embroidery.alt} width={embroidery.width} height={embroidery.height} class="w-full h-full aspect-[4/3] lg:aspect-auto lg:min-h-[320px] object-cover" loading="lazy" decoding="async" />
         </picture>
         <div class="flex flex-col justify-center p-5 md:p-8 lg:p-10">
           <div class="flex items-center gap-3 mb-3">
-            <h3 class="text-lg md:text-xl font-bold text-navy-800">{featured.title}</h3>
+            <h3 class="text-lg md:text-xl font-bold text-navy-800">{embroidery.title}</h3>
           </div>
-          <p class="text-sm text-warm-700 leading-relaxed mb-5">{featured.description}</p>
+          <p class="text-sm text-warm-700 leading-relaxed mb-5">{embroidery.description}</p>
           <ul class="space-y-2 pt-4 border-t border-warm-200">
-            {featured.points.map((p) => (
+            {embroidery.points.map((p) => (
               <li class="flex items-start gap-2 text-sm text-warm-700">
                 <svg class="w-4 h-4 text-gold-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -159,7 +158,37 @@ import { url } from '../utils/paths'
           </ul>
         </div>
       </div>
-      ))}
+
+      <!-- シルクスクリーン印刷機（手動機と自動機の写真を並べ、下に説明） -->
+      <div class="js-fade-in bg-white rounded-lg border border-warm-200 overflow-hidden mb-6 lg:mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-warm-200">
+          {silkscreen.photos.map((photo) => (
+            <figure class="bg-white">
+              <picture class="block">
+                <source type="image/webp" srcset={url(photo.image.replace(/\.jpg$/, '.webp'))} />
+                <img src={url(photo.image)} alt={photo.alt} width={photo.width} height={photo.height} class="w-full aspect-[4/3] md:aspect-[3/2] object-cover" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption class="px-5 md:px-8 py-3 text-center text-sm font-bold text-navy-800 border-b border-warm-200">{photo.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 lg:items-center lg:gap-10 p-5 md:p-8 lg:p-10">
+          <div>
+            <h3 class="text-lg md:text-xl font-bold text-navy-800 mb-3">{silkscreen.title}</h3>
+            <p class="text-sm text-warm-700 leading-relaxed mb-5 lg:mb-0">{silkscreen.description}</p>
+          </div>
+          <ul class="space-y-2 pt-4 border-t border-warm-200 lg:pt-0 lg:pl-10 lg:border-t-0 lg:border-l">
+            {silkscreen.points.map((p) => (
+              <li class="flex items-start gap-2 text-sm text-warm-700">
+                <svg class="w-4 h-4 text-gold-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
 
       <!-- プリント・レーザーの設備（3列。カードの高さを揃え、points を下端に寄せる） -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
@@ -227,7 +256,7 @@ import { url } from '../utils/paths'
       <p class="text-center text-warm-600 text-sm -mt-8 mb-10 leading-relaxed">
         工場の設備の一部をご紹介します。
       </p>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
         {photos.map((photo, i) => (
           <figure class="js-fade-in bg-white rounded-lg border border-warm-200 overflow-hidden" style={`transition-delay: ${i * 60}ms`}>
             <picture>
